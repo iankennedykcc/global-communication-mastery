@@ -455,7 +455,7 @@ function Facilitator() {
             <p className="mt-3 text-muted-foreground text-lg font-light">{t("facilitator.subtitle")}</p>
 
             <p className="mt-8 text-navy/85 leading-relaxed font-light">
-              A US-native, Teaching English as a Foreign Language (TEFL) certified communication consultant and coach who works fluently in both English and Spanish. Based in Santiago, Chile, Ian brings over 9 years of international experience across Latin America, North America, Europe, the Middle East and Asia. He works with professionals and teams inside multinationals where English carries the weight of the business.
+              A native English speaker from the United States, Ian is a Teaching English as a Foreign Language (TEFL) certified communication consultant and coach who works fluently in both English and Spanish. Now based in the United States after almost a decade living and working in Santiago, Chile, Ian brings extensive international experience across Latin America, North America, Europe, the Middle East and Asia-Pacific. He works with professionals and teams within multinational organizations where English carries the weight of the business.
             </p>
 
             <div className="mt-10 grid sm:grid-cols-3 gap-px bg-border">
