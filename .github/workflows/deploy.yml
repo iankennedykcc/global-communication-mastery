@@ -19,8 +19,30 @@ jobs:
       - uses: oven-sh/setup-bun@v1
       - run: bun install
       - run: bun run build
+      - name: Locate static site output
+        id: site
+        run: |
+          for d in .output/public dist/client; do
+            if [ -f "$d/index.html" ]; then echo "dir=$d" >> "$GITHUB_OUTPUT"; echo "Using $d"; exit 0; fi
+          done
+          echo "::error::No prerendered index.html found in .output/public or dist/client"; exit 1
+      - name: Validate prerendered website
+        run: |
+          d="${{ steps.site.outputs.dir }}"
+          f="$d/index.html"
+          size=$(wc -c < "$f")
+          [ "$size" -gt 10000 ] || { echo "::error::index.html is too small ($size bytes)"; exit 1; }
+          for text in "Communicating Clearly" "Common Questions" "Ian" "hero.mp4"; do
+            grep -aq "$text" "$f" || { echo "::error::index.html is missing expected content: $text"; exit 1; }
+          done
+          for ref in $(grep -aoE '(src|href)="/[^"]+"' "$f" | sed -E 's/^(src|href)="\/([^"#?]*).*/\2/' | sort -u); do
+            [ -z "$ref" ] && continue
+            [ -e "$d/$ref" ] || { echo "::error::Missing referenced file: $ref"; exit 1; }
+          done
+          touch "$d/.nojekyll"
+          echo "Validation passed ($size bytes)"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: ${{ steps.site.outputs.dir }}
       - id: deployment
         uses: actions/deploy-pages@v4
