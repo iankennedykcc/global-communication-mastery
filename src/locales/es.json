@@ -100,5 +100,44 @@
   },
   "footer": {
     "tagline": "Habla con confianza · Comunica con impacto · Impulsa tu carrera"
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Preguntas frecuentes",
+    "intro": "Respuestas a preguntas frecuentes sobre el formato del taller, los participantes, la personalización y la modalidad de impartición.",
+    "items": [
+      {
+        "q": "¿Es una clase de inglés?",
+        "a": "No. Este taller se centra en la comunicación profesional en inglés en entornos empresariales reales. El énfasis está en las reuniones, las presentaciones, la comunicación con las partes interesadas y la comunicación clara bajo presión, en lugar de la enseñanza tradicional del idioma."
+      },
+      {
+        "q": "¿Qué nivel de inglés se recomienda?",
+        "a": "El taller está generalmente diseñado para profesionales con un nivel de inglés intermedio a avanzado, aproximadamente B1-C1. El contenido y las actividades pueden adaptarse según las necesidades del grupo."
+      },
+      {
+        "q": "¿Se puede personalizar el taller para nuestra organización?",
+        "a": "Sí. Cada programa se adapta a los objetivos de comunicación, el contexto empresarial, la industria y el perfil de los participantes del cliente."
+      },
+      {
+        "q": "¿El taller se imparte de forma virtual o presencial?",
+        "a": "Ambas opciones están disponibles. Las sesiones pueden impartirse de forma virtual, presencial o híbrida, según las necesidades y la ubicación de tu equipo."
+      },
+      {
+        "q": "¿Para quién está diseñado este taller?",
+        "a": "El taller es ideal para profesionales, gerentes y líderes que se comunican regularmente en inglés con colegas, clientes, casas matrices o partes interesadas en entornos empresariales internacionales."
+      },
+      {
+        "q": "¿Cuántos participantes pueden asistir?",
+        "a": "Los talleres suelen estar diseñados para grupos de hasta 12 participantes para fomentar el diálogo, la interacción y la aplicación práctica. También se pueden considerar formatos para grupos más grandes."
+      },
+      {
+        "q": "¿Qué diferencia a este taller de la formación tradicional en inglés de negocios?",
+        "a": "El enfoque no se limita a la precisión lingüística, sino que se centra en la eficacia de la comunicación. Los participantes trabajan en cómo se comunican en situaciones empresariales reales, incluidas reuniones, presentaciones, actualizaciones y conversaciones con las partes interesadas."
+      },
+      {
+        "q": "¿Qué sucede después del taller?",
+        "a": "Según las necesidades del cliente, los talleres pueden complementarse con coaching individual, sesiones adicionales para equipos o programas de desarrollo personalizados enfocados en objetivos de comunicación específicos."
+      }
+    ]
   }
 }

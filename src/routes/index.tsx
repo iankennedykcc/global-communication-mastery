@@ -8,6 +8,8 @@ import facilitator from "@/assets/facilitator.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Communicating Clearly in English | KCC Flagship Workshop" },
       {
         name: "description",
@@ -39,6 +41,7 @@ type StatItem = { value: string; label: string[] };
 type TileItem = { k: string; v: string };
 type ChallengeItem = { n: string; t: string; d: string };
 type ParticipantItem = { t: string; d: string };
+type FAQItem = { q: string; a: string };
 type TestimonialItem = { quote: string; name: string; title: string };
 
 // ── Language toggle ───────────────────────────────────────────────────────────
@@ -455,7 +458,7 @@ function Facilitator() {
             <p className="mt-3 text-muted-foreground text-lg font-light">{t("facilitator.subtitle")}</p>
 
             <p className="mt-8 text-navy/85 leading-relaxed font-light">
-              A native English speaker from the United States, Ian is a Teaching English as a Foreign Language (TEFL) certified communication consultant and coach who works fluently in both English and Spanish. Now based in the United States after almost a decade living and working in Santiago, Chile, Ian brings extensive international experience across Latin America, North America, Europe, the Middle East and Asia-Pacific. He works with professionals and teams within multinational organizations where English carries the weight of the business.
+              {t("facilitator.para1")}
             </p>
 
             <div className="mt-10 grid sm:grid-cols-3 gap-px bg-border">
@@ -473,72 +476,34 @@ function Facilitator() {
 // ── FAQ ─────────────────────────────────────────────────────────────────────────
 
 function FAQ() {
+  const { t } = useTranslation();
+  const items = t("faq.items", { returnObjects: true }) as FAQItem[];
   return (
     <section id="faq" className="bg-navy text-ivory py-24 lg:py-36">
       <div className="mx-auto max-w-4xl px-6 lg:px-12">
         <div className="text-center">
           <div className="flex items-center justify-center gap-3 mb-6">
             <span className="h-px w-8 bg-gold" />
-            <span className="eyebrow text-gold">Common Questions</span>
+            <span className="eyebrow text-gold">{t("faq.eyebrow")}</span>
             <span className="h-px w-8 bg-gold" />
           </div>
           <h2 className="text-3xl lg:text-5xl text-ivory leading-[1.1]">
-            Common Questions
+            {t("faq.title")}
           </h2>
           <p className="mt-6 text-lg text-ivory/70 leading-relaxed font-light max-w-2xl mx-auto">
-            Answers to common questions about workshop format, audience, customization, and delivery.
+            {t("faq.intro")}
           </p>
         </div>
 
         <div className="mt-16 space-y-12">
-          <div>
-            <h3 className="text-xl text-ivory mb-4">Is this an English class?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              No. This workshop focuses on professional communication in English within real business environments. The emphasis is on meetings, presentations, stakeholder communication, and communicating clearly under pressure rather than traditional language instruction.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">What English level is recommended?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              The workshop is generally designed for professionals with an intermediate to advanced level of English, approximately B1-C1. Content and activities can be adapted based on the needs of the group.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">Can the workshop be customized for our organization?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              Yes. Every engagement is tailored to the client’s communication goals, business context, industry, and participant profile.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">Is the workshop delivered virtually or in person?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              Both options are available. Sessions can be delivered virtually, in person, or in a hybrid format depending on your team’s needs and location.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">Who is this workshop designed for?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              The workshop is ideal for professionals, managers, and leaders who regularly communicate in English with colleagues, clients, headquarters, or stakeholders in international business environments.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">How many participants can attend?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              Workshops are typically designed for groups of up to 12 participants to encourage discussion, interaction, and practical application. Larger group formats can also be discussed.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">What makes this different from traditional Business English training?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              The focus is not only on language accuracy, but on communication effectiveness. Participants work on how they communicate in real business situations, including meetings, presentations, updates, and stakeholder interactions.
-            </p>
-          </div>
-          <div className="border-t border-ivory/10 pt-12">
-            <h3 className="text-xl text-ivory mb-4">What happens after the workshop?</h3>
-            <p className="text-ivory/65 leading-relaxed font-light">
-              Depending on the client’s needs, workshops can be followed by individual coaching, additional team sessions, or customized development programs focused on specific communication goals.
-            </p>
-          </div>
+          {items.map((item, index) => (
+            <div key={item.q} className={index === 0 ? undefined : "border-t border-ivory/10 pt-12"}>
+              <h3 className="text-xl text-ivory mb-4">{item.q}</h3>
+              <p className="text-ivory/65 leading-relaxed font-light">
+                {item.a}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
