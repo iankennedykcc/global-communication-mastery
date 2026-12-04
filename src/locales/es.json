@@ -101,6 +101,9 @@
   "footer": {
     "tagline": "Habla con confianza · Comunica con impacto · Impulsa tu carrera"
   },
+  "a11y": {
+    "backToTop": "Volver al inicio"
+  },
   "faq": {
     "eyebrow": "Preguntas frecuentes",
     "title": "Preguntas frecuentes",

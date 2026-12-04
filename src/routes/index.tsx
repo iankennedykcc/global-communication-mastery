@@ -1,6 +1,7 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Linkedin } from "lucide-react";
+import { ArrowUp, Linkedin } from "lucide-react";
 import logo from "@/assets/kcc-logo.png";
 import hero from "@/assets/hero-architecture.jpg";
 import facilitator from "@/assets/facilitator.jpg";
@@ -615,22 +616,80 @@ function HeroVideo() {
   );
 }
 
+// ── Back to top ───────────────────────────────────────────────────────────────
+
+function BackToTop() {
+  const { t } = useTranslation();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const heroBottom = () => {
+      const hero = document.getElementById("top");
+      return hero
+        ? hero.getBoundingClientRect().bottom + window.scrollY
+        : window.innerHeight;
+    };
+
+    let limit = heroBottom();
+    const onScroll = () => setVisible(window.scrollY > limit);
+    const onResize = () => {
+      limit = heroBottom();
+      onScroll();
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  const toTop = () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toTop}
+      aria-label={t("a11y.backToTop")}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      className={`fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 grid size-12 place-items-center rounded-full bg-gold text-navy border border-navy/15 shadow-md shadow-navy/25 transition duration-300 ease-out hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-ivory motion-reduce:transition-none ${
+        visible
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
+    >
+      <ArrowUp className="size-5" strokeWidth={2} aria-hidden="true" />
+    </button>
+  );
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 function Landing() {
   return (
-    <main>
-      <Hero />
-      <HeroVideo />
-      <Overview />
-      <Challenges />
-      <Outcomes />
-      <Testimonials />
-      <Participants />
-      <Facilitator />
-      <FAQ />
-      <CTA />
-      <Footer />
-    </main>
+    <>
+      <main>
+        <Hero />
+        <HeroVideo />
+        <Overview />
+        <Challenges />
+        <Outcomes />
+        <Testimonials />
+        <Participants />
+        <Facilitator />
+        <FAQ />
+        <CTA />
+        <Footer />
+      </main>
+      <BackToTop />
+    </>
   );
 }

@@ -101,6 +101,9 @@
   "footer": {
     "tagline": "Speak with confidence · Communicate with impact · Advance your career"
   },
+  "a11y": {
+    "backToTop": "Back to top"
+  },
   "faq": {
     "eyebrow": "Common Questions",
     "title": "Common Questions",
