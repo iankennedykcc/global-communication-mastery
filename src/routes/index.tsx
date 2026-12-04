@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowUp, Linkedin } from "lucide-react";
+import { ArrowUp, Linkedin, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/kcc-logo.png";
 import hero from "@/assets/hero-architecture.jpg";
 import facilitator from "@/assets/facilitator.jpg";
@@ -83,33 +84,85 @@ function LangToggle() {
 // ── Nav ───────────────────────────────────────────────────────────────────────
 
 function Nav() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [compact, setCompact] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 24);
+    const onResize = () => {
+      if (window.innerWidth >= 1280) setMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        document.getElementById("kcc-menu-toggle")?.focus();
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const links = ["workshop", "outcomes", "participants", "facilitator"] as const;
+  const spanish = i18n.language.startsWith("es");
   return (
-    <header className="absolute top-0 left-0 right-0 z-20">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 py-6 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3">
+    <header className={`kcc-header fixed top-0 left-0 right-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${compact || menuOpen ? "bg-navy border-b border-gold/20" : ""}`}>
+      <div className={`mx-auto max-w-7xl px-6 lg:px-12 flex items-center justify-between gap-3 transition-[padding] duration-200 motion-reduce:transition-none ${compact ? "py-4" : "py-6"}`}>
+        <a href="#top" onClick={() => setMenuOpen(false)} className="flex shrink-0 items-center gap-3">
           <img src={logo} alt="Kennedy Consulting & Coaching" className="h-10 w-10 rounded-sm" width={40} height={40} />
           <div className="hidden sm:block leading-tight">
             <div className="text-ivory text-sm font-medium tracking-wide">KENNEDY</div>
             <div className="text-ivory/60 text-[10px] tracking-[0.2em]">CONSULTING & COACHING</div>
           </div>
         </a>
-        <nav className="hidden md:flex items-center gap-10 text-sm text-ivory/80">
+        <nav className="hidden xl:flex items-center gap-10 text-sm text-ivory/80">
           <a href="#workshop" className="hover:text-gold transition">{t("nav.workshop")}</a>
           <a href="#outcomes" className="hover:text-gold transition">{t("nav.outcomes")}</a>
           <a href="#participants" className="hover:text-gold transition">{t("nav.participants")}</a>
           <a href="#facilitator" className="hover:text-gold transition">{t("nav.facilitator")}</a>
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <LangToggle />
           <a
             href="#contact"
+            onClick={() => setMenuOpen(false)}
             className="hidden sm:block text-sm border border-ivory/30 text-ivory px-4 py-2 hover:bg-gold hover:text-navy hover:border-gold transition"
           >
             {t("nav.cta")}
           </a>
+          <Button
+            id="kcc-menu-toggle"
+            variant="ghost"
+            size="icon"
+            className="xl:hidden size-10 text-ivory hover:bg-ivory/10 hover:text-gold rounded-sm"
+            aria-label={spanish ? (menuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación") : (menuOpen ? "Close navigation menu" : "Open navigation menu")}
+            aria-expanded={menuOpen}
+            aria-controls="kcc-mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
         </div>
       </div>
+      <nav
+        id="kcc-mobile-navigation"
+        hidden={!menuOpen}
+        className="xl:hidden max-h-[calc(100dvh-88px)] overflow-y-auto border-t border-ivory/15 px-6 lg:px-12 py-4 text-sm text-ivory/80"
+      >
+        {links.map((link) => (
+          <a key={link} href={`#${link}`} onClick={() => setMenuOpen(false)} className="block py-3 hover:text-gold transition-colors">
+            {t(`nav.${link}`)}
+          </a>
+        ))}
+        <a href="#contact" onClick={() => setMenuOpen(false)} className="sm:hidden block py-3 text-gold">{t("nav.cta")}</a>
+      </nav>
     </header>
   );
 }
@@ -132,8 +185,6 @@ function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/30" />
       </div>
-
-      <Nav />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-12 pt-40 pb-28 lg:pt-52 lg:pb-40">
         <div className="max-w-3xl">
@@ -676,6 +727,7 @@ function BackToTop() {
 function Landing() {
   return (
     <>
+      <Nav />
       <main>
         <Hero />
         <HeroVideo />
