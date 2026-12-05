@@ -96,7 +96,9 @@
     "intro": "Request a 30-minute briefing call. We will discuss your team, your communication priorities and how the program can be tailored to your context.",
     "email": "Email",
     "whatsapp": "WhatsApp",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "btnEmail": "Request a briefing",
+    "btnWhatsApp": "Contact via WhatsApp"
   },
   "footer": {
     "tagline": "Speak with confidence · Communicate with impact · Advance your career"

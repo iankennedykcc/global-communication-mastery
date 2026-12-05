@@ -96,7 +96,9 @@
     "intro": "Solicita una llamada de presentación de 30 minutos. Hablaremos de tu equipo, tus prioridades de comunicación y cómo el programa puede adaptarse a tu contexto.",
     "email": "Correo",
     "whatsapp": "WhatsApp",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "btnEmail": "Solicitar una reunión",
+    "btnWhatsApp": "Contactar por WhatsApp"
   },
   "footer": {
     "tagline": "Habla con confianza · Comunica con impacto · Impulsa tu carrera"

@@ -653,13 +653,13 @@ function CTA() {
             href="mailto:kennedyconsultingcoaching@gmail.com"
             className="bg-gold text-navy px-8 py-4 text-sm font-medium tracking-wide hover:bg-gold-soft transition"
           >
-            kennedyconsultingcoaching@gmail.com
+            {t("cta.btnEmail")}
           </a>
           <a
             href="https://wa.me/56973876381"
             className="border border-ivory/30 text-ivory px-8 py-4 text-sm font-medium tracking-wide hover:border-gold hover:text-gold transition"
           >
-            WhatsApp +56 9 7387 6381
+            {t("cta.btnWhatsApp")}
           </a>
         </div>
 
