@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowUp, Linkedin, Menu, X } from "lucide-react";
+import { ArrowUp, Linkedin, Menu, Minus, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/kcc-logo.png";
 import hero from "@/assets/hero-architecture.jpg";
@@ -530,6 +530,20 @@ function Facilitator() {
 function FAQ() {
   const { t } = useTranslation();
   const items = t("faq.items", { returnObjects: true }) as FAQItem[];
+  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set([0]));
+
+  const toggleItem = (index: number) => {
+    setOpenItems((current) => {
+      const next = new Set(current);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  };
+
   return (
     <section id="faq" className="bg-navy text-ivory py-24 lg:py-36">
       <div className="mx-auto max-w-4xl px-6 lg:px-12">
@@ -547,15 +561,60 @@ function FAQ() {
           </p>
         </div>
 
-        <div className="mt-16 space-y-12">
-          {items.map((item, index) => (
-            <div key={item.q} className={index === 0 ? undefined : "border-t border-ivory/10 pt-12"}>
-              <h3 className="text-xl text-ivory mb-4">{item.q}</h3>
-              <p className="text-ivory/65 leading-relaxed font-light">
-                {item.a}
-              </p>
-            </div>
-          ))}
+        <div className="mt-16">
+          {items.map((item, index) => {
+            const isOpen = openItems.has(index);
+            const questionId = `faq-question-${index}`;
+            const answerId = `faq-answer-${index}`;
+
+            return (
+              <div key={index} className={index === 0 ? undefined : "border-t border-ivory/10"}>
+                <h3 className="text-xl text-ivory">
+                  <button
+                    id={questionId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() => toggleItem(index)}
+                    className="group flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left text-ivory transition-colors duration-200 hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy motion-reduce:transition-none motion-reduce:duration-0"
+                  >
+                    <span>{item.q}</span>
+                    <span className="relative size-6 shrink-0 text-gold" aria-hidden="true">
+                      <Plus
+                        className={`absolute inset-0 size-6 transition duration-300 ease-out motion-reduce:transition-none motion-reduce:duration-0 ${
+                          isOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
+                        }`}
+                      />
+                      <Minus
+                        className={`absolute inset-0 size-6 transition duration-300 ease-out motion-reduce:transition-none motion-reduce:duration-0 ${
+                          isOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0"
+                        }`}
+                      />
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={answerId}
+                  role="region"
+                  aria-labelledby={questionId}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none motion-reduce:duration-0 ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <p
+                      className={`pr-10 pb-8 text-ivory/65 leading-relaxed font-light transition-opacity duration-200 motion-reduce:transition-none motion-reduce:duration-0 ${
+                        isOpen ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
