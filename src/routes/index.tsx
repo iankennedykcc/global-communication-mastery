@@ -83,13 +83,26 @@ function LangToggle() {
 
 // ── Nav ───────────────────────────────────────────────────────────────────────
 
+const links = ["workshop", "outcomes", "participants", "facilitator"] as const;
+
 function Nav() {
   const { t, i18n } = useTranslation();
   const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 24);
+    const onScroll = () => {
+      setCompact(window.scrollY > 24);
+      const header = document.querySelector<HTMLElement>(".kcc-header");
+      const probe = (header?.getBoundingClientRect().height ?? 88) + 24;
+      let current: string | null = null;
+      document.querySelectorAll<HTMLElement>("main > section").forEach((section) => {
+        const r = section.getBoundingClientRect();
+        if (r.top <= probe && r.bottom > probe) current = section.id || null;
+      });
+      setActive(current && (links as readonly string[]).includes(current) ? current : null);
+    };
     const onResize = () => {
       if (window.innerWidth >= 1280) setMenuOpen(false);
     };
@@ -110,7 +123,6 @@ function Nav() {
     };
   }, [menuOpen]);
 
-  const links = ["workshop", "outcomes", "participants", "facilitator"] as const;
   const spanish = i18n.language.startsWith("es");
   return (
     <header className={`kcc-header fixed top-0 left-0 right-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${compact || menuOpen ? "bg-navy border-b border-gold/20" : ""}`}>
@@ -123,10 +135,9 @@ function Nav() {
           </div>
         </a>
         <nav className="hidden xl:flex items-center gap-10 text-sm text-ivory/80">
-          <a href="#workshop" className="hover:text-gold transition">{t("nav.workshop")}</a>
-          <a href="#outcomes" className="hover:text-gold transition">{t("nav.outcomes")}</a>
-          <a href="#participants" className="hover:text-gold transition">{t("nav.participants")}</a>
-          <a href="#facilitator" className="hover:text-gold transition">{t("nav.facilitator")}</a>
+          {links.map((link) => (
+            <a key={link} href={`#${link}`} aria-current={active === link ? "location" : undefined} className={`hover:text-gold transition-colors duration-300 motion-reduce:transition-none ${active === link ? "text-gold" : ""}`}>{t(`nav.${link}`)}</a>
+          ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <LangToggle />
@@ -157,7 +168,7 @@ function Nav() {
         className="xl:hidden max-h-[calc(100dvh-88px)] overflow-y-auto border-t border-ivory/15 px-6 lg:px-12 py-4 text-sm text-ivory/80"
       >
         {links.map((link) => (
-          <a key={link} href={`#${link}`} onClick={() => setMenuOpen(false)} className="block py-3 hover:text-gold transition-colors">
+          <a key={link} href={`#${link}`} onClick={() => setMenuOpen(false)} aria-current={active === link ? "location" : undefined} className={`block py-3 hover:text-gold transition-colors duration-300 motion-reduce:transition-none ${active === link ? "text-gold" : ""}`}>
             {t(`nav.${link}`)}
           </a>
         ))}
