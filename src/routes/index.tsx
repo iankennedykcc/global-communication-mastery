@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowUp, Linkedin, Menu, Minus, Plus, X } from "lucide-react";
+import { ArrowUp, Linkedin, Menu, Minus, Pause, Play, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/kcc-logo.png";
 import hero from "@/assets/hero-architecture.jpg";
@@ -58,21 +58,30 @@ function LangToggle() {
     } catch {}
   };
 
+  const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-0.5 text-xs font-medium tracking-wider">
+    <div role="group" aria-label={t("a11y.language")} className="flex items-center gap-0.5 text-xs font-medium tracking-wider">
       <button
+        type="button"
         onClick={() => setLang("en")}
-        className={`px-2 py-1 transition-colors ${
-          i18n.language === "en" ? "text-gold" : "text-ivory/45 hover:text-ivory/75"
+        lang="en"
+        aria-label="English"
+        aria-pressed={i18n.language === "en"}
+        className={`min-h-6 min-w-6 px-2 py-1 transition-colors ${
+          i18n.language === "en" ? "text-gold" : "text-ivory/70 hover:text-ivory"
         }`}
       >
         EN
       </button>
-      <span className="text-ivory/25">|</span>
+      <span className="text-ivory/25" aria-hidden="true">|</span>
       <button
+        type="button"
         onClick={() => setLang("es")}
-        className={`px-2 py-1 transition-colors ${
-          i18n.language === "es" ? "text-gold" : "text-ivory/45 hover:text-ivory/75"
+        lang="es"
+        aria-label="Español"
+        aria-pressed={i18n.language === "es"}
+        className={`min-h-6 min-w-6 px-2 py-1 transition-colors ${
+          i18n.language === "es" ? "text-gold" : "text-ivory/70 hover:text-ivory"
         }`}
       >
         ES
@@ -86,7 +95,7 @@ function LangToggle() {
 const links = ["workshop", "outcomes", "participants", "facilitator"] as const;
 
 function Nav() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -95,7 +104,7 @@ function Nav() {
     const onScroll = () => {
       setCompact(window.scrollY > 24);
       const header = document.querySelector<HTMLElement>(".kcc-header");
-      const probe = (header?.getBoundingClientRect().height ?? 88) + 24;
+      const probe = Math.max(header?.getBoundingClientRect().height ?? 88, 104) + 16;
       let current: string | null = null;
       document.querySelectorAll<HTMLElement>("main > section").forEach((section) => {
         const r = section.getBoundingClientRect();
@@ -123,7 +132,6 @@ function Nav() {
     };
   }, [menuOpen]);
 
-  const spanish = i18n.language.startsWith("es");
   return (
     <header className={`kcc-header fixed top-0 left-0 right-0 z-40 transition-colors duration-200 motion-reduce:transition-none ${compact || menuOpen ? "bg-navy border-b border-gold/20" : ""}`}>
       <div className={`mx-auto max-w-7xl px-6 lg:px-12 flex items-center justify-between gap-3 transition-[padding] duration-200 motion-reduce:transition-none ${compact ? "py-4" : "py-6"}`}>
@@ -134,7 +142,7 @@ function Nav() {
             <div className="text-ivory/60 text-[10px] tracking-[0.2em]">CONSULTING & COACHING</div>
           </div>
         </a>
-        <nav className="hidden xl:flex items-center gap-10 text-sm text-ivory/80">
+        <nav aria-label={t("a11y.mainNav")} className="hidden xl:flex items-center gap-10 text-sm text-ivory/80">
           {links.map((link) => (
             <a key={link} href={`#${link}`} aria-current={active === link ? "location" : undefined} className={`hover:text-gold transition-colors duration-300 motion-reduce:transition-none ${active === link ? "text-gold" : ""}`}>{t(`nav.${link}`)}</a>
           ))}
@@ -153,7 +161,7 @@ function Nav() {
             variant="ghost"
             size="icon"
             className="xl:hidden size-10 text-ivory hover:bg-ivory/10 hover:text-gold rounded-sm"
-            aria-label={spanish ? (menuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación") : (menuOpen ? "Close navigation menu" : "Open navigation menu")}
+            aria-label={t(menuOpen ? "a11y.closeMenu" : "a11y.openMenu")}
             aria-expanded={menuOpen}
             aria-controls="kcc-mobile-navigation"
             onClick={() => setMenuOpen((open) => !open)}
@@ -164,6 +172,7 @@ function Nav() {
       </div>
       <nav
         id="kcc-mobile-navigation"
+        aria-label={t("a11y.mainNav")}
         hidden={!menuOpen}
         className="xl:hidden max-h-[calc(100dvh-88px)] overflow-y-auto border-t border-ivory/15 px-6 lg:px-12 py-4 text-sm text-ivory/80"
       >
@@ -359,7 +368,7 @@ function Outcomes() {
             <ul className="divide-y divide-border border-t border-b border-border">
               {items.map((item, i) => (
                 <li key={i} className="py-6 flex gap-6 items-start">
-                  <span className="font-display text-gold text-lg w-8 shrink-0">
+                  <span className="font-display text-gold text-lg w-8 shrink-0" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-navy text-lg leading-relaxed font-light">{item}</span>
@@ -462,7 +471,7 @@ function Participants() {
               <div className="aspect-[4/3] overflow-hidden bg-navy/5">
                 <img
                   src={participantImages[i]}
-                  alt={item.t}
+                  alt=""
                   loading="lazy"
                   width={1024}
                   height={768}
@@ -505,10 +514,10 @@ function Facilitator() {
                 href="https://www.linkedin.com/in/ianpatrickkennedy"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ian Kennedy on LinkedIn"
+                aria-label={t("a11y.linkedin")}
                 className="absolute -bottom-4 -right-4 w-24 h-24 bg-navy hidden lg:flex items-center justify-center hover:bg-navy-deep transition"
               >
-                <Linkedin className="text-white" size={32} />
+                <Linkedin className="text-white" size={32} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -677,20 +686,20 @@ function CTA() {
         <div className="mt-16 pt-10 border-t border-ivory/15 flex flex-col sm:flex-row justify-between items-start gap-8 sm:gap-4 text-left">
           <ContactBlock label={t("cta.email")} value="kennedyconsultingcoaching@gmail.com" nowrap />
           <ContactBlock label={t("cta.whatsapp")} value="+56 9 7387 6381" />
-          <ContactBlock label={t("cta.linkedin")} value={<Linkedin size={20} />} href="https://www.linkedin.com/in/ianpatrickkennedy" center />
+          <ContactBlock label={t("cta.linkedin")} value={<Linkedin size={20} aria-hidden="true" />} ariaLabel={t("a11y.linkedin")} href="https://www.linkedin.com/in/ianpatrickkennedy" center />
         </div>
       </div>
     </section>
   );
 }
 
-function ContactBlock({ label, value, href, nowrap, center }: { label: string; value: React.ReactNode; href?: string; nowrap?: boolean; center?: boolean }) {
+function ContactBlock({ label, value, href, nowrap, center, ariaLabel }: { label: string; value: React.ReactNode; href?: string; nowrap?: boolean; center?: boolean; ariaLabel?: string }) {
   const inner = <span className={`text-ivory hover:text-gold transition ${nowrap ? "whitespace-nowrap" : ""} ${center ? "block text-center" : ""}`}>{value}</span>;
   return (
     <div className={center ? "text-center w-full sm:w-auto" : ""}>
       <div className={`eyebrow text-gold/80 mb-2 ${center ? "text-center" : ""}`}>{label}</div>
       {href ? (
-        <a href={href} target="_blank" rel="noreferrer" className={center ? "inline-block" : ""}>
+        <a href={href} target="_blank" rel="noreferrer" aria-label={ariaLabel} className={center ? "inline-flex min-h-6 min-w-6 items-center justify-center" : ""}>
           {inner}
         </a>
       ) : (
@@ -720,18 +729,56 @@ function Footer() {
 // ── Video ─────────────────────────────────────────────────────────────────────
 
 function HeroVideo() {
+  const { t } = useTranslation();
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      video.pause();
+      setPlaying(false);
+    } else {
+      void video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    }
+  }, []);
+
+  const toggle = () => {
+    const video = ref.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play().then(() => setPlaying(true)).catch(() => {});
+    } else {
+      video.pause();
+      setPlaying(false);
+    }
+  };
+
   return (
     <section className="bg-navy-deep">
-      <div className="w-full aspect-video overflow-hidden">
+      <div className="relative w-full aspect-video overflow-hidden">
         <video
+          ref={ref}
           src="/hero.mp4"
-          autoPlay
+          poster={hero}
           muted
           loop
           playsInline
           preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
           className="w-full h-full object-cover"
         />
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={t(playing ? "a11y.pauseVideo" : "a11y.playVideo")}
+          className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 grid size-11 place-items-center rounded-full bg-navy-deep/80 text-ivory border border-ivory/40 hover:bg-navy-deep hover:text-gold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+        >
+          {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+        </button>
       </div>
     </section>
   );
@@ -795,10 +842,20 @@ function BackToTop() {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 function Landing() {
+  const { t, i18n } = useTranslation();
+  useEffect(() => {
+    document.documentElement.lang = i18n.language.startsWith("es") ? "es" : "en";
+  }, [i18n.language]);
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-navy focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2 focus:ring-offset-ivory"
+      >
+        {t("a11y.skipToContent")}
+      </a>
       <Nav />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <HeroVideo />
         <Overview />
@@ -809,8 +866,8 @@ function Landing() {
         <Facilitator />
         <FAQ />
         <CTA />
-        <Footer />
       </main>
+      <Footer />
       <BackToTop />
     </>
   );

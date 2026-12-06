@@ -74,6 +74,13 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 104px;
+    scroll-padding-bottom: 96px;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--navy-deep);
   }
 
   .kcc-header a:focus-visible {

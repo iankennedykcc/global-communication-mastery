@@ -14,9 +14,26 @@
     "btnPrimary": "Schedule a Free Consultation",
     "btnSecondary": "Explore the program",
     "stats": [
-      { "value": "9+ yrs", "label": ["International experience"] },
-      { "value": "5 Global Regions", "label": ["LATAM, NORTH AMERICA,", "EUROPE, MIDDLE EAST,", "ASIA - PACIFIC"] },
-      { "value": "100%", "label": ["Tailored to your business context"] }
+      {
+        "value": "9+ yrs",
+        "label": [
+          "International experience"
+        ]
+      },
+      {
+        "value": "5 Global Regions",
+        "label": [
+          "LATAM, NORTH AMERICA,",
+          "EUROPE, MIDDLE EAST,",
+          "ASIA - PACIFIC"
+        ]
+      },
+      {
+        "value": "100%",
+        "label": [
+          "Tailored to your business context"
+        ]
+      }
     ]
   },
   "overview": {
@@ -26,9 +43,18 @@
     "para1": "This flagship program is designed for professionals and teams who operate daily in English with international counterparts. We move beyond grammar drills and generic business vocabulary to build the structural, strategic and cross-cultural communication skills that define credibility at a senior level.",
     "para2": "Sessions are built around your real meetings, presentations and stakeholder conversations. Every participant leaves with a sharper voice, a clearer structure, and the confidence to be understood the first time.",
     "tiles": [
-      { "k": "Format", "v": "Interactive workshop, virtual or in-person" },
-      { "k": "Duration", "v": "4-hour workshop or customized multi-session delivery" },
-      { "k": "Participants", "v": "Designed for intact teams and functional groups" }
+      {
+        "k": "Format",
+        "v": "Interactive workshop, virtual or in-person"
+      },
+      {
+        "k": "Duration",
+        "v": "4-hour workshop or customized multi-session delivery"
+      },
+      {
+        "k": "Participants",
+        "v": "Designed for intact teams and functional groups"
+      }
     ]
   },
   "challenges": {
@@ -36,12 +62,36 @@
     "title": "What gets lost in translation is rarely the words.",
     "intro": "We work with the six communication gaps that quietly cost international teams time, deals and credibility every day.",
     "items": [
-      { "n": "01", "t": "Speaking under pressure", "d": "Holding the room in a board meeting, defending a position, or thinking on your feet in a negotiation conducted in your second language." },
-      { "n": "02", "t": "Structuring complex ideas", "d": "Translating dense technical, financial or strategic content into clear, persuasive narratives that a global audience can follow." },
-      { "n": "03", "t": "Cross-cultural nuance", "d": "Reading the unspoken codes across US, European, LATAM and APAC counterparts — directness, hierarchy, silence, disagreement." },
-      { "n": "04", "t": "Written credibility", "d": "Emails, reports and proposals that land with the right tone and weight — not just grammatically correct, but executively phrased." },
-      { "n": "05", "t": "Owning the virtual room", "d": "Commanding attention on video, in hybrid meetings and across asynchronous channels where presence has to be engineered." },
-      { "n": "06", "t": "Confidence gap", "d": "Closing the distance between what your people know and what they actually say — particularly under scrutiny from senior stakeholders." }
+      {
+        "n": "01",
+        "t": "Speaking under pressure",
+        "d": "Holding the room in a board meeting, defending a position, or thinking on your feet in a negotiation conducted in your second language."
+      },
+      {
+        "n": "02",
+        "t": "Structuring complex ideas",
+        "d": "Translating dense technical, financial or strategic content into clear, persuasive narratives that a global audience can follow."
+      },
+      {
+        "n": "03",
+        "t": "Cross-cultural nuance",
+        "d": "Reading the unspoken codes across US, European, LATAM and APAC counterparts — directness, hierarchy, silence, disagreement."
+      },
+      {
+        "n": "04",
+        "t": "Written credibility",
+        "d": "Emails, reports and proposals that land with the right tone and weight — not just grammatically correct, but executively phrased."
+      },
+      {
+        "n": "05",
+        "t": "Owning the virtual room",
+        "d": "Commanding attention on video, in hybrid meetings and across asynchronous channels where presence has to be engineered."
+      },
+      {
+        "n": "06",
+        "t": "Confidence gap",
+        "d": "Closing the distance between what your people know and what they actually say — particularly under scrutiny from senior stakeholders."
+      }
     ]
   },
   "outcomes": {
@@ -64,8 +114,16 @@
     "titleEm": "own words.",
     "intro": "Feedback from professionals who have strengthened their communication, confidence and influence in English.",
     "items": [
-      { "quote": "If you need Business English classes or general English classes, you should take them with Ian. I have studied with him for about six months and I'm more confident and fluent. I recommend 100%.", "name": "Marcelo", "title": "Tax Compliance Manager" },
-      { "quote": "I started practicing my English with Ian even before working in a fully English-speaking environment. Once again, with his guidance, I have polished key aspects of my communication.", "name": "Constanza", "title": "Sales Manager" }
+      {
+        "quote": "If you need Business English classes or general English classes, you should take them with Ian. I have studied with him for about six months and I'm more confident and fluent. I recommend 100%.",
+        "name": "Marcelo",
+        "title": "Tax Compliance Manager"
+      },
+      {
+        "quote": "I started practicing my English with Ian even before working in a fully English-speaking environment. Once again, with his guidance, I have polished key aspects of my communication.",
+        "name": "Constanza",
+        "title": "Sales Manager"
+      }
     ]
   },
   "participants": {
@@ -73,10 +131,22 @@
     "title": "Designed for those",
     "titleEm": "already in the room.",
     "items": [
-      { "t": "High-potential professionals", "d": "Preparing for expanded international scope, secondments or board exposure." },
-      { "t": "Managers in multinationals", "d": "Operating daily across HQ and regional offices in English as a working language." },
-      { "t": "L&D and HR partners", "d": "Designing communication and leadership development for global workforces." },
-      { "t": "Senior leaders & executives", "d": "Managing global teams or representing the business with international stakeholders." }
+      {
+        "t": "High-potential professionals",
+        "d": "Preparing for expanded international scope, secondments or board exposure."
+      },
+      {
+        "t": "Managers in multinationals",
+        "d": "Operating daily across HQ and regional offices in English as a working language."
+      },
+      {
+        "t": "L&D and HR partners",
+        "d": "Designing communication and leadership development for global workforces."
+      },
+      {
+        "t": "Senior leaders & executives",
+        "d": "Managing global teams or representing the business with international stakeholders."
+      }
     ]
   },
   "facilitator": {
@@ -84,9 +154,18 @@
     "subtitle": "Founder · Kennedy Consulting & Coaching",
     "para1": "A native English speaker from the United States, Ian is a Teaching English as a Foreign Language (TEFL) certified communication consultant and coach who works fluently in both English and Spanish. Now based in the United States after almost a decade living and working in Santiago, Chile, Ian brings extensive international experience across Latin America, North America, Europe, the Middle East and Asia-Pacific. He works with professionals and teams within multinational organizations where English carries the weight of the business.",
     "tiles": [
-      { "k": "Experience", "v": "9+ Years International Experience" },
-      { "k": "Languages", "v": "English • Spanish" },
-      { "k": "Certification", "v": "TEFL Certified" }
+      {
+        "k": "Experience",
+        "v": "9+ Years International Experience"
+      },
+      {
+        "k": "Languages",
+        "v": "English • Spanish"
+      },
+      {
+        "k": "Certification",
+        "v": "TEFL Certified"
+      }
     ]
   },
   "cta": {
@@ -104,7 +183,15 @@
     "tagline": "Speak with confidence · Communicate with impact · Advance your career"
   },
   "a11y": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mainNav": "Main navigation",
+    "linkedin": "Ian Kennedy on LinkedIn (opens in a new tab)",
+    "pauseVideo": "Pause background video",
+    "playVideo": "Play background video"
   },
   "faq": {
     "eyebrow": "Common Questions",
