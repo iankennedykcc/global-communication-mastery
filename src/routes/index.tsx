@@ -368,7 +368,7 @@ function Outcomes() {
             <ul className="divide-y divide-border border-t border-b border-border">
               {items.map((item, i) => (
                 <li key={i} className="py-6 flex gap-6 items-start">
-                  <span className="font-display text-gold text-lg w-8 shrink-0" aria-hidden="true">
+                  <span className="font-display text-gold-deep text-lg w-8 shrink-0" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-navy text-lg leading-relaxed font-light">{item}</span>
