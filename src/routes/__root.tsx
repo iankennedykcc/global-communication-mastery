@@ -74,13 +74,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kennedy Consulting & Coaching" },
-      { name: "description", content: "Professional communication workshops for global business teams." },
       { name: "author", content: "Kennedy Consulting & Coaching" },
-      { property: "og:title", content: "Kennedy Consulting & Coaching" },
-      { property: "og:description", content: "Professional communication workshops for global business teams." },
+      { title: "Kennedy Consulting & Coaching" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:site_name", content: "Kennedy Consulting & Coaching" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },

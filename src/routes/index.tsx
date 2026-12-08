@@ -7,25 +7,105 @@ import logo from "@/assets/kcc-logo.png";
 import hero from "@/assets/hero-architecture.jpg";
 import facilitator from "@/assets/facilitator.jpg";
 
+const SITE_URL = "https://kennedyconsultingcoaching.com/";
+const OG_IMAGE = "https://kennedyconsultingcoaching.com/og-image.jpg";
+const SEO_TITLE = "Business English & Executive Communication Coaching | KCC";
+const SEO_DESCRIPTION =
+  "Tailored Business English coaching, executive communication and corporate workshops for professionals and multinational organizations worldwide.";
+const AREA_SERVED = [
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "Chile" },
+  { "@type": "Place", name: "Latin America" },
+  { "@type": "Place", name: "Worldwide" },
+];
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}#organization`,
+      name: "Kennedy Consulting & Coaching",
+      alternateName: "KCC",
+      url: SITE_URL,
+      logo: `${SITE_URL}favicon.png`,
+      image: OG_IMAGE,
+      description:
+        "Business communication consultancy specializing in Business English coaching, executive communication, corporate workshops and cross-cultural communication for professionals, executives and multinational organizations.",
+      email: "kennedyconsultingcoaching@gmail.com",
+      telephone: "+56973876381",
+      address: { "@type": "PostalAddress", addressCountry: "US" },
+      areaServed: AREA_SERVED,
+      knowsLanguage: ["en", "es"],
+      founder: { "@id": `${SITE_URL}#ian-kennedy` },
+      sameAs: ["https://www.linkedin.com/company/kennedy-consulting-coaching/"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "kennedyconsultingcoaching@gmail.com",
+        telephone: "+56973876381",
+        availableLanguage: ["English", "Spanish"],
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}#ian-kennedy`,
+      name: "Ian Kennedy",
+      jobTitle: "Founder, Communication Consultant & Facilitator",
+      worksFor: { "@id": `${SITE_URL}#organization` },
+      knowsLanguage: ["en", "es"],
+      hasCredential: { "@type": "EducationalOccupationalCredential", name: "TEFL Certification" },
+      sameAs: ["https://www.linkedin.com/in/ianpatrickkennedy"],
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}#workshop`,
+      name: "Communicating Clearly in English in Global Business Environments",
+      serviceType: "Business English and executive communication workshop",
+      description:
+        "Interactive workshop, virtual or in-person, on professional communication in English for meetings, presentations, negotiations and stakeholder communication in international business.",
+      provider: { "@id": `${SITE_URL}#organization` },
+      areaServed: AREA_SERVED,
+      availableLanguage: ["English", "Spanish"],
+      audience: { "@type": "BusinessAudience", name: "Professionals, executives, corporate teams and multinational organizations" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}#website`,
+      url: SITE_URL,
+      name: "Kennedy Consulting & Coaching",
+      inLanguage: "en-US",
+      publisher: { "@id": `${SITE_URL}#organization` },
+    },
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { title: SEO_TITLE },
+      { name: "description", content: SEO_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { title: "Communicating Clearly in English | KCC Flagship Workshop" },
-      {
-        name: "description",
-        content:
-          "A flagship workshop by Kennedy Consulting & Coaching for leaders and global teams who communicate in English across borders, cultures and stakeholders.",
-      },
-      { property: "og:title", content: "Communicating Clearly in English in Global Business Environments" },
-      {
-        property: "og:description",
-        content:
-          "Executive-level communication training for multinational teams. Practical, modern, and built around real business contexts.",
-      },
+      { property: "og:site_name", content: "Kennedy Consulting & Coaching" },
+      { property: "og:title", content: SEO_TITLE },
+      { property: "og:description", content: SEO_DESCRIPTION },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:locale:alternate", content: "es_ES" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:secure_url", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Kennedy Consulting & Coaching — Business English & Executive Communication" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SEO_TITLE },
+      { name: "twitter:description", content: SEO_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: "Kennedy Consulting & Coaching — Business English & Executive Communication" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(STRUCTURED_DATA) }],
     links: [
+      { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {

@@ -3,3 +3,4 @@
 
 - Localize facilitator and FAQ content through the existing i18next locale resources; this keeps both languages on the same static page without server dependencies.
 - Keep the fixed navigation outside the hero and reserve anchor scroll clearance in CSS so section links remain visible without affecting static rendering.
+- SEO: homepage head tags and JSON-LD live in src/routes/index.tsx head(); public/sitemap.xml is static and lists only real canonical URLs. Why: static GitHub Pages hosting.
