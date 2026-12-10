@@ -65,7 +65,6 @@ const STRUCTURED_DATA = {
         "Interactive workshop, virtual or in-person, on professional communication in English for meetings, presentations, negotiations and stakeholder communication in international business.",
       provider: { "@id": `${SITE_URL}#organization` },
       areaServed: AREA_SERVED,
-      availableLanguage: ["English", "Spanish"],
       audience: { "@type": "BusinessAudience", name: "Professionals, executives, corporate teams and multinational organizations" },
     },
     {
